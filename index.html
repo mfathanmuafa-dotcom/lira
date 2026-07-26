@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Untuk Lira ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ff758c;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #b0236c;
+        }
+
+        .error-msg {
+            color: #ff3366;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #message-container {
+            font-size: 18px;
+            color: #444;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            font-size: 40px;
+            color: #ff3366;
+            margin-bottom: 10px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN / PASSWORD -->
+    <div class="card" id="login-card">
+        <div class="heart">🔐</div>
+        <h1>Masukkan Password</h1>
+        <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Petunjuk: Masukkan kata sandi "lira"</p>
+        <input type="password" id="password-input" placeholder="Masukkan password...">
+        <br>
+        <button onclick="checkPassword()">Masuk</button>
+        <div id="error-msg" class="error-msg">Password salah! Coba ketik "lira"</div>
+    </div>
+
+    <!-- HALAMAN PESAN BERGILIRAN -->
+    <div class="card hidden" id="message-card">
+        <div class="heart">❤️</div>
+        <h1>Spesial Untuk Lira</h1>
+        <div id="message-container"></div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const inputVal = document.getElementById("password-input").value.trim().toLowerCase();
+            const errorMsg = document.getElementById("error-msg");
+            
+            if (inputVal === "lira") {
+                document.getElementById("login-card").classList.add("hidden");
+                document.getElementById("message-card").classList.remove("hidden");
+                startMessages();
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // Daftar pesan bergiliran sesuai permintaan
+        const messages = [
+            "Halo sayang Lira...",
+            "Lagi ngapain nihh?",
+            "Aku cuma mau bilang...",
+            "I LOVE YOU LIRA! ❤️",
+            "Makin hari makin cantik ajaaa...",
+            "Jadi nambah sayang dehhh! 🥰"
+        ];
+
+        let index = 0;
+        const messageContainer = document.getElementById("message-container");
+
+        function showNextMessage() {
+            if (index < messages.length) {
+                messageContainer.style.animation = 'none';
+                messageContainer.offsetHeight; 
+                messageContainer.style.animation = 'fadeIn 0.8s ease-in-out';
+                
+                messageContainer.textContent = messages[index];
+                index++;
+                
+                setTimeout(showNextMessage, 3000);
+            } else {
+                setTimeout(() => {
+                    index = 0;
+                    showNextMessage();
+                }, 4000);
+            }
+        }
+
+        function startMessages() {
+            setTimeout(showNextMessage, 500);
+        }
+    </script>
+
+</body>
+</html>
